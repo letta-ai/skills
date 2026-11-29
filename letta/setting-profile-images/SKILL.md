@@ -79,7 +79,7 @@ If the script is unavailable:
 ```bash
 cp /path/to/avatar.png "$MEMORY_DIR/profile.png"
 git -C "$MEMORY_DIR" add profile.png
-git -C "$MEMORY_DIR" commit --author="$AGENT_NAME <$AGENT_ID@letta.com>" -m 'Add agent profile image'
+git -C "$MEMORY_DIR" commit --author="$AGENT_NAME <$AGENT_ID@letta.com>" -m 'Add agent profile image' -- profile.png
 ```
 
-Make sure the image is a reasonably sized square PNG before copying.
+Make sure the image is a reasonably sized square PNG before copying. The commit includes only `profile.png` and leaves any other staged changes in place.
