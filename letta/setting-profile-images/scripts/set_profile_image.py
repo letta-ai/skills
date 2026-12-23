@@ -83,7 +83,7 @@ def commit_profile(memory_dir: Path, author: str | None) -> str | None:
         head = run(["git", "rev-parse", "--short", "HEAD"], cwd=memory_dir)
         return head.stdout.strip() if head.returncode == 0 else None
 
-    cmd = ["git", "commit", "-m", "Set agent profile image"]
+    cmd = ["git", "commit", "-m", "Set agent profile image", "--", "profile.png"]
     if author:
         cmd.insert(2, f"--author={author}")
     commit = run(cmd, cwd=memory_dir)
