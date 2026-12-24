@@ -126,7 +126,7 @@ async function fetchRssFeed(source: { name: string; url: string }, limit: number
     if (!title || !url) continue;
 
     const date = pubDate ? new Date(pubDate) : new Date();
-    if (date < cutoff) continue;
+    if (!Number.isFinite(date.getTime()) || date < cutoff) continue;
 
     items.push({
       source: source.name,
@@ -162,7 +162,7 @@ async function fetchYouTubeChannel(channel: { name: string; channelId: string },
     if (!title || !url) continue;
 
     const date = published ? new Date(published) : new Date();
-    if (date < cutoff) continue;
+    if (!Number.isFinite(date.getTime()) || date < cutoff) continue;
 
     items.push({
       source: channel.name,
