@@ -83,7 +83,8 @@ Script path:
 
 ## Temp and output conventions
 - Use `tmp/jupyter-notebook/` for intermediate files; delete when done.
-- Write final artifacts under `output/jupyter-notebook/` when working in this repo.
+- Without `--out`, the helper writes under `output/jupyter-notebook/` in the current working Git project root, or the current directory when outside a Git repository.
+- An explicit relative `--out` is resolved from the current working directory.
 - Use stable, descriptive filenames (for example, `ablation-temperature.ipynb`).
 
 ## Dependencies (install only when needed)
