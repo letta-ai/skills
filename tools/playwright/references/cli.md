@@ -1,19 +1,18 @@
 # Playwright CLI Reference
 
-Use the wrapper script unless the CLI is already installed globally:
+If you cloned this repository into `.skills`, run the following from the project root. For a standalone installation, set `PWCLI` to the absolute path of the installed `scripts/playwright_cli.sh`.
 
 ```bash
-export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-export PWCLI="$CODEX_HOME/skills/playwright/scripts/playwright_cli.sh"
+export PWCLI="$PWD/.skills/tools/playwright/scripts/playwright_cli.sh"
 "$PWCLI" --help
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
-
-Optional convenience alias:
+Define the `pwcli` function used below so the wrapper path stays quoted even when it contains spaces.
 
 ```bash
-alias pwcli="$PWCLI"
+pwcli() {
+  "$PWCLI" "$@"
+}
 ```
 
 ## Core
@@ -93,8 +92,8 @@ pwcli tab-select 0
 ```bash
 pwcli console
 pwcli console warning
-pwcli network
-pwcli run-code "await page.waitForTimeout(1000)"
+pwcli requests
+pwcli run-code "async page => page.title()"
 pwcli tracing-start
 pwcli tracing-stop
 ```

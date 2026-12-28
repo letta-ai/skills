@@ -1,7 +1,7 @@
 # Playwright CLI Workflows
 
 Use the wrapper script and snapshot often.
-Assume `PWCLI` is set and `pwcli` is an alias for `"$PWCLI"`.
+Set up the `pwcli` function from the [CLI reference](cli.md) before changing directories.
 In this repo, run commands from `output/playwright/<label>/` to keep artifacts contained.
 
 ## Standard interaction loop
@@ -40,7 +40,7 @@ Capture console messages and network activity after reproducing an issue:
 
 ```bash
 pwcli console warning
-pwcli network
+pwcli requests
 ```
 
 Record a trace around a suspicious flow:
@@ -71,7 +71,7 @@ pwcli open https://example.com/checkout
 
 ## Configuration file
 
-By default, the CLI reads `playwright-cli.json` from the current directory. Use `--config` to point at a specific file.
+The CLI reads project settings from `.playwright/cli.config.json` and global defaults from `~/.playwright/cli.config.json`. Use `--config` to select a different project file.
 
 Minimal example:
 
