@@ -23,7 +23,7 @@ Transcribe audio using OpenAI, with optional speaker diarization when requested.
 
 ## Output conventions
 - Use `output/transcribe/<job-id>/` for evaluation runs.
-- Use `--out-dir` for multiple files to avoid overwriting.
+- Updated batch behavior: inputs that would write the same transcript are rejected before transcription starts. Use `--out-dir` for files with distinct stems; for `room-a/interview.wav` and `room-b/interview.wav`, run separately with different output paths.
 
 ## Dependencies (install if missing)
 Prefer `uv` for dependency management.
