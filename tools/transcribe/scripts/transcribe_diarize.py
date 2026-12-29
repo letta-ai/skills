@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Transcribe audio (optionally with speaker diarization) using OpenAI."""
+"""Transcribe audio (optionally with speaker diarization) using OpenAI.
+
+Modified to reject conflicting batch output paths before transcription.
+"""
 
 from __future__ import annotations
 
@@ -117,9 +120,7 @@ def _build_output_path(
             return path.with_suffix(ext)
         return path
     if out_dir:
-        base = Path(out_dir)
-        base.mkdir(parents=True, exist_ok=True)
-        return base / f"{audio_path.stem}.transcript{ext}"
+        return Path(out_dir) / f"{audio_path.stem}.transcript{ext}"
     return Path(f"{audio_path.stem}.transcript{ext}")
 
 
@@ -249,6 +250,19 @@ def main() -> None:
     for path in audio_paths:
         _validate_audio(path)
 
+    output_paths = [
+        _build_output_path(path, args.response_format, args.out, args.out_dir)
+        for path in audio_paths
+    ]
+    seen = set()
+    for out_path in output_paths:
+        if out_path in seen:
+            _die(
+                f"Multiple inputs would write to {out_path}. "
+                "Rename the inputs or run them separately with different output paths."
+            )
+        seen.add(out_path)
+
     known_names, known_refs = _parse_known_speakers(args.known_speaker)
     if known_names and "transcribe-diarize" not in args.model:
         _warn("known-speaker references are only supported for gpt-4o-transcribe-diarize")
@@ -260,13 +274,12 @@ def main() -> None:
 
     client = _create_client()
 
-    for path in audio_paths:
+    for path, out_path in zip(audio_paths, output_paths):
         result = _run_one(client, path, payload)
         output = _format_output(result, args.response_format)
         if args.stdout:
             print(output)
             continue
-        out_path = _build_output_path(path, args.response_format, args.out, args.out_dir)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(output, encoding="utf-8")
         print(f"Wrote {out_path}")
